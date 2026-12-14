@@ -37,7 +37,7 @@ class Order_Cells_2opt(TwoOpt):
         return best_tour
 
 
-class Cell_Heuristic_NN(Points):
+class Cell_Heuristic_Hard_Cells(Points):
 
     MAX_CELLS_FOR_BRUTE_FORCE = 8
     NUM_RANDOM_STARTS = 20
@@ -240,7 +240,7 @@ if __name__ == "__main__":
     np.random.seed(seed)
     rd.seed(seed)
 
-    points = Cell_Heuristic_NN(max_area, num_points)
+    points = Cell_Heuristic_Hard_Cells(max_area, num_points)
 
     start_time = time.time()
     points.full_solve(grid_size)
