@@ -27,12 +27,8 @@ class CellOrderTwoOpt(TwoOpt):
                 self.update_max(num_cells)
                 if not any(self.opt(num_cells, edge) for edge in range(num_cells)):
                     break
-
-            total_length = sum(
-                self.distance_matrix[self.tour[i], self.tour[i + 1]]
-                for i in range(num_cells)
-            )
-
+                    
+            total_length = sum(self.distance_matrix[self.tour[i], self.tour[i + 1]] for i in range(num_cells))
             if (self.max_dist, total_length) < best_score:
                 best_tour = self.tour[:-1]
                 best_score = (self.max_dist, total_length)
@@ -95,9 +91,7 @@ class Cell_Heuristic_Variable(Points, Brute_Force):
         num_cells = len(cell_to_cell_distance)
 
         if num_cells > self.MAX_CELLS_FOR_BRUTE_FORCE:
-            return CellOrderTwoOpt(cell_to_cell_distance).best_order_from_random_starts(
-                self.NUM_RANDOM_STARTS
-            )
+            return CellOrderTwoOpt(cell_to_cell_distance).best_order_from_random_starts(self.NUM_RANDOM_STARTS)
 
         best_order = None
         best_score = (float("inf"), float("inf"))
@@ -119,10 +113,7 @@ class Cell_Heuristic_Variable(Points, Brute_Force):
         distances = self.distance_matrix
         num_cells = len(cells)
 
-        conflicting_cells = [
-            i for i in range(num_cells)
-            if entry_points[i] == exit_points[i] and len(cells[i]) > 1
-        ]
+        conflicting_cells = [i for i in range(num_cells) if entry_points[i] == exit_points[i] and len(cells[i]) > 1]
 
         for _ in range(5):
             for i in conflicting_cells:
@@ -209,9 +200,9 @@ class Cell_Heuristic_Variable(Points, Brute_Force):
         self.between_cells_dist = float(sum(distances[exit_points[i], entry_points[(i + 1) % num_cells]] for i in range(num_cells)))
 
         tour = []
+        
         for cell, entry_point, exit_point in zip(ordered_cells, entry_points, exit_points):
             tour += self.solve_inside_cell(cell, entry_point, exit_point)
-
 
         start_index = tour.index(0)
         tour = tour[start_index:] + tour[:start_index] + [0]
@@ -224,10 +215,7 @@ class Cell_Heuristic_Variable(Points, Brute_Force):
             ax = plt.gca()
 
         for x_min, y_min, x_max, y_max in self.cell_bounds:
-            ax.add_patch(Rectangle(
-                (x_min, y_min), x_max - x_min, y_max - y_min,
-                fill=False, ec="gray", ls="--", lw=0.8,
-            ))
+            ax.add_patch(Rectangle((x_min, y_min), x_max - x_min, y_max - y_min, fill=False, ec="gray", ls="--", lw=0.8))
 
         for x, y in self.all_points:
             ax.plot(x, y, "bo")
@@ -244,18 +232,10 @@ class Cell_Heuristic_Variable(Points, Brute_Force):
             point_a, point_b = tour[i], tour[i + 1]
             color = "k" if cell_of_point[point_a] == cell_of_point[point_b] else "g"
 
-            ax.plot(
-                [self.all_points[point_a][0], self.all_points[point_b][0]],
-                [self.all_points[point_a][1], self.all_points[point_b][1]],
-                color + "-",
-            )
+            ax.plot([self.all_points[point_a][0], self.all_points[point_b][0]], [self.all_points[point_a][1], self.all_points[point_b][1]], color + "-")
 
         longest_edge = max(range(self.num_points), key=lambda i: distances[tour[i], tour[i + 1]])
-        ax.plot(
-            [self.all_points[tour[longest_edge]][0], self.all_points[tour[longest_edge + 1]][0]],
-            [self.all_points[tour[longest_edge]][1], self.all_points[tour[longest_edge + 1]][1]],
-            "r-",
-        )
+        ax.plot([self.all_points[tour[longest_edge]][0], self.all_points[tour[longest_edge + 1]][0]], [self.all_points[tour[longest_edge]][1], self.all_points[tour[longest_edge + 1]][1]], "r-")
 
 
 if __name__ == "__main__":
