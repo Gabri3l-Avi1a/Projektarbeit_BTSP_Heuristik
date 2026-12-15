@@ -3,8 +3,8 @@ import random as rd
 import time
 import numpy as np
 import matplotlib.pyplot as plt
-from github_points import Points
-from github_2opt import TwoOpt
+from Points import Points
+from Heuristic_2opt import TwoOpt
 
 
 class Order_Cells_2opt(TwoOpt):
