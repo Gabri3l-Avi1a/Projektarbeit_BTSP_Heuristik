@@ -132,9 +132,7 @@ class Cell_Heuristic_Hard_Cells(Points):
 
         for k in range(num_cells):
             next_k = (k + 1) % num_cells
-            exit_points[k], entry_points[next_k] = closest_points_between[
-                cell_order[k], cell_order[next_k]
-            ]
+            exit_points[k], entry_points[next_k] = closest_points_between[cell_order[k], cell_order[next_k]]
 
         ordered_cells = [cells[i] for i in cell_order]
         self.fix_duplicate(ordered_cells, entry_points, exit_points)
@@ -175,16 +173,12 @@ class Cell_Heuristic_Hard_Cells(Points):
         distances = self.distance_matrix
 
         self.cells = ordered_cells
-        self.between_cells_dist = float(sum(
-            distances[exit_points[i], entry_points[(i + 1) % num_cells]]
-            for i in range(num_cells)
-        ))
+        self.between_cells_dist = float(sum(distances[exit_points[i], entry_points[(i + 1) % num_cells]] for i in range(num_cells)))
 
         tour = []
+        
         for cell, entry_point, exit_point in zip(ordered_cells, entry_points, exit_points):
             tour += self.solve_inside_cell(cell, entry_point, exit_point)
-
-        #assert sorted(tour) == list(range(self.num_points)), "a point was skipped"
 
         start_index = tour.index(0)
         tour = tour[start_index:] + tour[:start_index] + [0]
@@ -217,20 +211,10 @@ class Cell_Heuristic_Hard_Cells(Points):
             point_a, point_b = tour[i], tour[i + 1]
             color = "k" if cell_of_point[point_a] == cell_of_point[point_b] else "g"
 
-            ax.plot(
-                [self.all_points[point_a][0], self.all_points[point_b][0]],
-                [self.all_points[point_a][1], self.all_points[point_b][1]],
-                color + "-",
-            )
+            ax.plot([self.all_points[point_a][0], self.all_points[point_b][0]], [self.all_points[point_a][1], self.all_points[point_b][1]], color + "-")
 
-        longest_edge = max(
-            range(self.num_points), key=lambda i: distances[tour[i], tour[i + 1]]
-        )
-        ax.plot(
-            [self.all_points[tour[longest_edge]][0], self.all_points[tour[longest_edge + 1]][0]],
-            [self.all_points[tour[longest_edge]][1], self.all_points[tour[longest_edge + 1]][1]],
-            "r-",
-        )
+        longest_edge = max(range(self.num_points), key=lambda i: distances[tour[i], tour[i + 1]])
+        ax.plot([self.all_points[tour[longest_edge]][0], self.all_points[tour[longest_edge + 1]][0]], [self.all_points[tour[longest_edge]][1], self.all_points[tour[longest_edge + 1]][1]], "r-")
 
 
 if __name__ == "__main__":
