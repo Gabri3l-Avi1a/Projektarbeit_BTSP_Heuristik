@@ -25,10 +25,7 @@ class Order_Cells_2opt(TwoOpt):
                 if not any(self.opt(num_cells, edge) for edge in range(num_cells)):
                     break
 
-            total_length = sum(
-                self.distance_matrix[self.tour[i], self.tour[i + 1]]
-                for i in range(num_cells)
-            )
+            total_length = sum(self.distance_matrix[self.tour[i], self.tour[i + 1]] for i in range(num_cells))
 
             if (self.max_dist, total_length) < best_score:
                 best_tour = self.tour[:-1]
@@ -72,10 +69,7 @@ class Cell_Heuristic_Hard_Cells(Points):
                 continue
 
             cycle = (0,) + remaining_cells + (0,)
-            edge_lengths = [
-                cell_to_cell_distance[cycle[i], cycle[i + 1]] for i in range(num_cells)
-            ]
-
+            edge_lengths = [cell_to_cell_distance[cycle[i], cycle[i + 1]] for i in range(num_cells)]
             if (max(edge_lengths), sum(edge_lengths)) < best_score:
                 best_order = list(cycle[:-1])
                 best_score = (max(edge_lengths), sum(edge_lengths))
@@ -86,10 +80,7 @@ class Cell_Heuristic_Hard_Cells(Points):
         distances = self.distance_matrix
         num_cells = len(cells)
 
-        conflicting_cells = [
-            i for i in range(num_cells)
-            if entry_points[i] == exit_points[i] and len(cells[i]) > 1
-        ]
+        conflicting_cells = [i for i in range(num_cells) if entry_points[i] == exit_points[i] and len(cells[i]) > 1]
 
         for _ in range(5):
             for i in conflicting_cells:
