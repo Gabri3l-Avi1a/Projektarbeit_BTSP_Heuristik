@@ -5,6 +5,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from Points import Points
 from Heuristic_2opt import TwoOpt
+from brute_force_solver import Brute_Force
 
 
 class Order_Cells_2opt(TwoOpt):
