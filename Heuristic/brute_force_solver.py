@@ -20,7 +20,7 @@ class Brute_Force:
             for y in range(n):
                 dx = self.all_points[x, 0] - self.all_points[y, 0]
                 dy = self.all_points[x, 1] - self.all_points[y, 1]
-                self.distance_matrix[x, y] = round((dx**2 + dy**2)**(1/2))
+                self.distance_matrix[x, y] = (dx**2 + dy**2)**(1/2)
 
     def brute_force(self, n, distance_matrix=None):
 
