@@ -35,7 +35,7 @@ class Order_Cells_2opt(TwoOpt):
         return best_tour
 
 
-class Cell_Heuristic_Hard_Cells(Points):
+class Cell_Heuristic_Hard_Cells(Points, Brute_Force):
 
     MAX_CELLS_FOR_BRUTE_FORCE = 8
     NUM_RANDOM_STARTS = 20
@@ -151,7 +151,7 @@ class Cell_Heuristic_Hard_Cells(Points):
 
         return best_path
 
-    def full_solve(self, grid_size):
+    def solve(self, grid_size):
         cells = self.split_into_cells(grid_size)
 
         if len(cells) == 1:
@@ -219,7 +219,7 @@ if __name__ == "__main__":
     points = Cell_Heuristic_Hard_Cells(max_area, num_points)
 
     start_time = time.time()
-    points.full_solve(grid_size)
+    points.solve(grid_size)
 
     print("heuristic tour:", points.best_tours[0])
     print("heuristic max distance:", points.opt_max_dist)
