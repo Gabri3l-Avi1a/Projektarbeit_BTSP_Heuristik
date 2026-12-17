@@ -6,8 +6,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-from github_points import Points
-from github_2opt import TwoOpt
+from Points import Points
+from Heuristic_2opt import TwoOpt
 from brute_force_solver import Brute_Force
 
 class CellOrderTwoOpt(TwoOpt):
