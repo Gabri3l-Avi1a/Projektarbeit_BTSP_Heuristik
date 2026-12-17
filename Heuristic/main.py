@@ -15,6 +15,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg, NavigationToolb
 from Cell_Heuristic_Variable import Cell_Heuristic_Variable
 from Cell_Heuristic_Hard_Cells import Cell_Heuristic_Hard_Cells
 from Heuristic_2opt import TwoOpt
+from brute_force_solver import Brute_Force
 from run_2opt_for_visualizer import solve_two_opt, draw_tour
 
 MAX_AREA = 1000
@@ -262,11 +263,12 @@ class Visualizer:
                 if N > MAX_BRUTE_FORCE_POINTS:
                     self.result = ("error", f"Brute force is too slow for more than {MAX_BRUTE_FORCE_POINTS} points. Lower N.")
                     return
-                h = TwoOpt(MAX_AREA, N)
+                h = Brute_Force(MAX_AREA, N)
                 t0 = time.time()
                 h.brute_force(N)
                 h.tour = list(h.best_tours[0])
-                h.update_max(N)
+                h.max_dist = h.opt_max_dist
+                h.max_edge = max(range(N), key=lambda i: h.distance_matrix[h.tour[i], h.tour[i + 1]])
                 self.result = ("ok", h, N, G, seed, round(time.time() - t0, 3))
                 return
 
@@ -467,12 +469,13 @@ class Batch_Test():
             return {"points": N, "seed": seed, "run": run, "max_dist": float(h.max_dist), "time_s": round(elapsed, 4)}, h
 
         if heuristic == "Brute force":
-            h = TwoOpt(MAX_AREA, N)
+            h = Brute_Force(MAX_AREA, N)
             t0 = time.perf_counter()
             with contextlib.redirect_stdout(io.StringIO()):
                 h.brute_force(N)
                 h.tour = list(h.best_tours[0])
-                h.update_max(N)
+                h.max_dist = h.opt_max_dist
+                h.max_edge = max(range(N), key=lambda i: h.distance_matrix[h.tour[i], h.tour[i + 1]])
             elapsed = time.perf_counter() - t0
             return {"points": N, "seed": seed, "max_dist": float(h.max_dist), "optimal_tours": len(h.best_tours), "time_s": round(elapsed, 4)}, h
 
