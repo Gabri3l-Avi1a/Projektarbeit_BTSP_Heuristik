@@ -39,6 +39,7 @@ class Cell_Heuristic_Hard_Cells(Points, Brute_Force):
 
     MAX_CELLS_FOR_BRUTE_FORCE = 8
     NUM_RANDOM_STARTS = 20
+    MAX_POINTS_PER_CELL = 12
 
     def __init__(self, max_area, num_points):
         super().__init__(max_area, num_points)
@@ -153,6 +154,9 @@ class Cell_Heuristic_Hard_Cells(Points, Brute_Force):
 
     def solve(self, grid_size):
         cells = self.split_into_cells(grid_size)
+        biggest = max(len(cell) for cell in cells)
+        if biggest > self.MAX_POINTS_PER_CELL:
+            raise ValueError(f"Largest cell has {biggest} points (limit {self.MAX_POINTS_PER_CELL}). Increase grid size or lower N.")
 
         if len(cells) == 1:
             self.brute_force(self.num_points)
