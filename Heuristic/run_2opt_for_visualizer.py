@@ -1,6 +1,3 @@
-
-
-
 def solve_two_opt(points, n, seed):
     points.random_tour(n)
     points.update_max(n)
